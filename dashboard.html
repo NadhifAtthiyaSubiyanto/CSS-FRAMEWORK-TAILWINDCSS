@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard IoT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<!-- Navbar -->
+<nav class="bg-slate-900 text-white shadow-lg">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+        <h1 class="text-2xl font-bold text-cyan-400">
+            IoT Dashboard
+        </h1>
+
+        <a href="index.html"
+            class="bg-red-500 px-4 py-2 rounded-lg hover:bg-red-600 transition">
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+<!-- Header -->
+<section class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-10">
+
+    <div class="text-center">
+
+        <h1 class="text-4xl font-bold mb-3">
+            Smart IoT Monitoring System
+        </h1>
+
+        <p class="text-lg">
+            Monitoring dan Kontrol Perangkat Secara Realtime
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Content -->
+<div class="container mx-auto p-6">
+
+    <!-- Sensor -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <h3 class="text-gray-500">🌡 Suhu</h3>
+            <h1 id="suhu"
+                class="text-4xl font-bold text-red-500 mt-2">
+                0 °C
+            </h1>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <h3 class="text-gray-500">💧 Kelembaban</h3>
+            <h1 id="kelembaban"
+                class="text-4xl font-bold text-blue-500 mt-2">
+                0 %
+            </h1>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <h3 class="text-gray-500">☀ Intensitas Cahaya</h3>
+            <h1 id="cahaya"
+                class="text-4xl font-bold text-yellow-500 mt-2">
+                0 Lux
+            </h1>
+        </div>
+
+    </div>
+
+    <!-- Status Perangkat -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg mt-8">
+
+        <h2 class="text-2xl font-bold mb-4">
+            Status Perangkat
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-4">
+
+            <div id="lampuStatus"
+                class="bg-red-100 text-red-700 p-4 rounded-xl text-center font-bold">
+                🔴 Lampu OFF
+            </div>
+
+            <div id="kipasStatus"
+                class="bg-red-100 text-red-700 p-4 rounded-xl text-center font-bold">
+                🔴 Kipas OFF
+            </div>
+
+            <div id="pompaStatus"
+                class="bg-red-100 text-red-700 p-4 rounded-xl text-center font-bold">
+                🔴 Pompa OFF
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Kontrol -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg mt-8">
+
+        <h2 class="text-2xl font-bold mb-4">
+            Kontrol Aktuator
+        </h2>
+
+        <div class="flex flex-wrap gap-4">
+
+            <button id="lampuBtn"
+                onclick="togglePerangkat('Lampu')"
+                class="bg-gray-500 text-white px-6 py-3 rounded-xl hover:scale-105 transition">
+                Lampu OFF
+            </button>
+
+            <button id="kipasBtn"
+                onclick="togglePerangkat('Kipas')"
+                class="bg-gray-500 text-white px-6 py-3 rounded-xl hover:scale-105 transition">
+                Kipas OFF
+            </button>
+
+            <button id="pompaBtn"
+                onclick="togglePerangkat('Pompa')"
+                class="bg-gray-500 text-white px-6 py-3 rounded-xl hover:scale-105 transition">
+                Pompa OFF
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Activity Log -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg mt-8">
+
+        <h2 class="text-2xl font-bold mb-4">
+            Activity Log
+        </h2>
+
+        <ul id="logAktivitas" class="space-y-2">
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-white text-center py-4 mt-10">
+    © 2026 Smart IoT Dashboard
+</footer>
+
+<script>
+
+let statusPerangkat = {
+    Lampu:false,
+    Kipas:false,
+    Pompa:false
+};
+
+function updateSensor(){
+
+    let suhu =
+    Math.floor(Math.random()*10)+25;
+
+    let kelembaban =
+    Math.floor(Math.random()*20)+60;
+
+    let cahaya =
+    Math.floor(Math.random()*500)+200;
+
+    document.getElementById("suhu").innerHTML =
+    suhu + " °C";
+
+    document.getElementById("kelembaban").innerHTML =
+    kelembaban + " %";
+
+    document.getElementById("cahaya").innerHTML =
+    cahaya + " Lux";
+}
+
+function togglePerangkat(alat){
+
+    statusPerangkat[alat] =
+    !statusPerangkat[alat];
+
+    let btn =
+    document.getElementById(
+    alat.toLowerCase() + "Btn");
+
+    let status =
+    document.getElementById(
+    alat.toLowerCase() + "Status");
+
+    let waktu =
+    new Date().toLocaleTimeString();
+
+    let li =
+    document.createElement("li");
+
+    li.className =
+    "border-l-4 border-cyan-500 pl-3 py-2";
+
+    if(statusPerangkat[alat]){
+
+        btn.innerHTML =
+        alat + " ON";
+
+        btn.classList.remove(
+        "bg-gray-500");
+
+        btn.classList.add(
+        "bg-green-500");
+
+        status.innerHTML =
+        "🟢 " + alat + " ON";
+
+        status.className =
+        "bg-green-100 text-green-700 p-4 rounded-xl text-center font-bold";
+
+        li.innerHTML =
+        waktu + " - " +
+        alat + " dinyalakan";
+
+    }
+    else{
+
+        btn.innerHTML =
+        alat + " OFF";
+
+        btn.classList.remove(
+        "bg-green-500");
+
+        btn.classList.add(
+        "bg-gray-500");
+
+        status.innerHTML =
+        "🔴 " + alat + " OFF";
+
+        status.className =
+        "bg-red-100 text-red-700 p-4 rounded-xl text-center font-bold";
+
+        li.innerHTML =
+        waktu + " - " +
+        alat + " dimatikan";
+    }
+
+    document.getElementById(
+    "logAktivitas")
+    .prepend(li);
+}
+
+updateSensor();
+setInterval(updateSensor,2000);
+
+</script>
+
+</body>
+</html>
